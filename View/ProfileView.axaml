@@ -1,0 +1,294 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="using:Atelier.Converters"
+             x:Class="Atelier.View.ProfileView">
+
+  <UserControl.Resources>
+    <conv:BytesToImage x:Key="B2I"/>
+  </UserControl.Resources>
+
+  <Panel>
+
+    <Ellipse Classes="glowPulse" Width="260" Height="260" HorizontalAlignment="Left" VerticalAlignment="Top"
+             Margin="180,190,0,0" IsHitTestVisible="False">
+      <Ellipse.Fill>
+        <RadialGradientBrush Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+          <GradientStop Offset="0" Color="#E6FF2BD6"/>
+          <GradientStop Offset="0.45" Color="#80C400FF"/>
+          <GradientStop Offset="1" Color="#00C400FF"/>
+        </RadialGradientBrush>
+      </Ellipse.Fill>
+    </Ellipse>
+    <Ellipse Classes="glowPulse" Width="240" Height="240" HorizontalAlignment="Left" VerticalAlignment="Top"
+             Margin="420,430,0,0" IsHitTestVisible="False">
+      <Ellipse.Fill>
+        <RadialGradientBrush Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+          <GradientStop Offset="0" Color="#CCFF2BD6"/>
+          <GradientStop Offset="0.5" Color="#66C400FF"/>
+          <GradientStop Offset="1" Color="#00C400FF"/>
+        </RadialGradientBrush>
+      </Ellipse.Fill>
+    </Ellipse>
+
+    <ScrollViewer Margin="0,0,70,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="28,24,28,28" Spacing="26">
+
+        <StackPanel Orientation="Horizontal" Spacing="18">
+          <Button Classes="avatar" Click="OnAvatarClick" ToolTip.Tip="Сменить аватар">
+            <Panel x:Name="AvatarHost" Width="72" Height="72"/>
+          </Button>
+          <TextBlock x:Name="NameTxt" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <StackPanel Spacing="12">
+          <Button Classes="head" Click="OnMorePurchased" ToolTip.Tip="Развернуть / свернуть">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="Purchased" FontSize="16" FontWeight="SemiBold"/>
+              <TextBlock x:Name="PHeadMore" Text="-&gt;" FontSize="16" FontWeight="SemiBold"/>
+              <TextBlock x:Name="PHeadLess" Text="&lt;-" FontSize="16" FontWeight="SemiBold" IsVisible="False"/>
+            </StackPanel>
+          </Button>
+          <Grid ColumnDefinitions="*,Auto">
+            <ItemsControl x:Name="PurchasedItems">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><UniformGrid Columns="5"/></ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Classes="pcard" Height="96" Margin="0,0,14,14">
+                    <Panel>
+                      <Image Source="{Binding ImageBlob, Converter={StaticResource B2I}}" Stretch="UniformToFill"/>
+                      <Border Classes="caption" VerticalAlignment="Bottom" Padding="8,6">
+                        <Border.Background>
+                          <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                            <GradientStop Offset="0" Color="#00000000"/>
+                            <GradientStop Offset="1" Color="#CC000000"/>
+                          </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock Text="{Binding Title}" FontSize="10" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                      </Border>
+                    </Panel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button Grid.Column="1" Classes="viewmore" Click="OnMorePurchased" ToolTip.Tip="Показать все">
+              <Panel>
+                <Ellipse Classes="glowPulse" Width="100" Height="100">
+                  <Ellipse.Fill>
+                    <RadialGradientBrush Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+                      <GradientStop Offset="0" Color="#FFE600"/>
+                      <GradientStop Offset="0.4" Color="#B3F5D90A"/>
+                      <GradientStop Offset="1" Color="#00F5D90A"/>
+                    </RadialGradientBrush>
+                  </Ellipse.Fill>
+                </Ellipse>
+                <StackPanel VerticalAlignment="Center" Spacing="1">
+                  <TextBlock Text="View" FontSize="10" FontWeight="Bold" Foreground="#1A1A00" TextAlignment="Center"/>
+                  <TextBlock Text="morE" FontSize="10" FontWeight="Bold" Foreground="#1A1A00" TextAlignment="Center"/>
+                  <TextBlock x:Name="PViewMore" Text="-&gt;" FontSize="10" FontWeight="Bold" Foreground="#1A1A00" TextAlignment="Center"/>
+                  <TextBlock x:Name="PViewLess" Text="&lt;-" FontSize="10" FontWeight="Bold" Foreground="#1A1A00" TextAlignment="Center" IsVisible="False"/>
+                </StackPanel>
+              </Panel>
+            </Button>
+          </Grid>
+          <TextBlock x:Name="PurchasedEmpty" Text="Пока пусто — закажите работу на главной" Foreground="#8A8A8A" IsVisible="False"/>
+        </StackPanel>
+
+        <StackPanel Spacing="12">
+          <Button Classes="head" Click="OnMoreHistory" ToolTip.Tip="Развернуть / свернуть">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="Viewing historY" FontSize="16" FontWeight="SemiBold"/>
+              <TextBlock x:Name="HHeadMore" Text="-&gt;" FontSize="16" FontWeight="SemiBold"/>
+              <TextBlock x:Name="HHeadLess" Text="&lt;-" FontSize="16" FontWeight="SemiBold" IsVisible="False"/>
+            </StackPanel>
+          </Button>
+          <Grid ColumnDefinitions="*,Auto">
+            <ItemsControl x:Name="HistoryItems">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><UniformGrid Columns="5"/></ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Classes="pcard" Height="96" Margin="0,0,14,14">
+                    <Panel>
+                      <Image Source="{Binding ImageBlob, Converter={StaticResource B2I}}" Stretch="UniformToFill"/>
+                      <Border Classes="caption" VerticalAlignment="Bottom" Padding="8,6">
+                        <Border.Background>
+                          <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                            <GradientStop Offset="0" Color="#00000000"/>
+                            <GradientStop Offset="1" Color="#CC000000"/>
+                          </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock Text="{Binding Title}" FontSize="10" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                      </Border>
+                    </Panel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button Grid.Column="1" Classes="viewmore" Click="OnMoreHistory" ToolTip.Tip="Показать все">
+              <Panel>
+                <Ellipse Classes="glowPulse" Width="100" Height="100">
+                  <Ellipse.Fill>
+                    <RadialGradientBrush Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+                      <GradientStop Offset="0" Color="#FFE600"/>
+                      <GradientStop Offset="0.4" Color="#B3F5D90A"/>
+                      <GradientStop Offset="1" Color="#00F5D90A"/>
+                    </RadialGradientBrush>
+                  </Ellipse.Fill>
+                </Ellipse>
+                <StackPanel VerticalAlignment="Center" Spacing="1">
+                  <TextBlock Text="View" FontSize="10" FontWeight="Bold" Foreground="#1A1A00" TextAlignment="Center"/>
+                  <TextBlock Text="morE" FontSize="10" FontWeight="Bold" Foreground="#1A1A00" TextAlignment="Center"/>
+                  <TextBlock x:Name="HViewMore" Text="-&gt;" FontSize="10" FontWeight="Bold" Foreground="#1A1A00" TextAlignment="Center"/>
+                  <TextBlock x:Name="HViewLess" Text="&lt;-" FontSize="10" FontWeight="Bold" Foreground="#1A1A00" TextAlignment="Center" IsVisible="False"/>
+                </StackPanel>
+              </Panel>
+            </Button>
+          </Grid>
+          <TextBlock x:Name="HistoryEmpty" Text="История пуста — откройте любую работу на главной" Foreground="#8A8A8A" IsVisible="False"/>
+        </StackPanel>
+
+        <StackPanel Spacing="12">
+          <Button Classes="head" Click="OnMoreCreated" ToolTip.Tip="Развернуть / свернуть">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="Created" FontSize="16" FontWeight="SemiBold"/>
+              <TextBlock x:Name="CHeadMore" Text="-&gt;" FontSize="16" FontWeight="SemiBold"/>
+              <TextBlock x:Name="CHeadLess" Text="&lt;-" FontSize="16" FontWeight="SemiBold" IsVisible="False"/>
+            </StackPanel>
+          </Button>
+          <Grid ColumnDefinitions="*,Auto">
+            <ItemsControl x:Name="CreatedItems">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><UniformGrid Columns="5"/></ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Button Classes="pcardbtn" Height="96" Margin="0,0,14,14"
+                          Tag="{Binding}" Click="OnCreatedClick" ToolTip.Tip="Изменить работу">
+                    <Border Classes="pcard">
+                      <Panel>
+                        <Image Source="{Binding ImageBlob, Converter={StaticResource B2I}}" Stretch="UniformToFill"/>
+                        <Border HorizontalAlignment="Right" VerticalAlignment="Top" Margin="6"
+                                Background="#99000000" CornerRadius="6" Padding="6,2">
+                          <TextBlock Text="{Binding Price, StringFormat='{}{0:N0} ₽'}" FontSize="9" Foreground="#FFD400"/>
+                        </Border>
+                        <Border Classes="caption" VerticalAlignment="Bottom" Padding="8,6">
+                          <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                              <GradientStop Offset="0" Color="#00000000"/>
+                              <GradientStop Offset="1" Color="#CC000000"/>
+                            </LinearGradientBrush>
+                          </Border.Background>
+                          <TextBlock Text="{Binding Title}" FontSize="10" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                        </Border>
+                      </Panel>
+                    </Border>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button Grid.Column="1" Classes="viewmore" Click="OnMoreCreated" ToolTip.Tip="Показать все">
+              <Panel>
+                <Ellipse Classes="glowPulse" Width="100" Height="100">
+                  <Ellipse.Fill>
+                    <RadialGradientBrush Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+                      <GradientStop Offset="0" Color="#FFE600"/>
+                      <GradientStop Offset="0.4" Color="#B3F5D90A"/>
+                      <GradientStop Offset="1" Color="#00F5D90A"/>
+                    </RadialGradientBrush>
+                  </Ellipse.Fill>
+                </Ellipse>
+                <StackPanel VerticalAlignment="Center" Spacing="1">
+                  <TextBlock Text="View" FontSize="10" FontWeight="Bold" Foreground="#1A1A00" TextAlignment="Center"/>
+                  <TextBlock Text="morE" FontSize="10" FontWeight="Bold" Foreground="#1A1A00" TextAlignment="Center"/>
+                  <TextBlock x:Name="CViewMore" Text="-&gt;" FontSize="10" FontWeight="Bold" Foreground="#1A1A00" TextAlignment="Center"/>
+                  <TextBlock x:Name="CViewLess" Text="&lt;-" FontSize="10" FontWeight="Bold" Foreground="#1A1A00" TextAlignment="Center" IsVisible="False"/>
+                </StackPanel>
+              </Panel>
+            </Button>
+          </Grid>
+          <TextBlock x:Name="CreatedEmpty" Text="Вы ещё не создали работ — нажмите «+» справа" Foreground="#8A8A8A" IsVisible="False"/>
+        </StackPanel>
+
+      </StackPanel>
+    </ScrollViewer>
+
+    <Border Classes="rail" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,16,16,0">
+      <StackPanel Spacing="6">
+        <Border Width="34" Height="34" CornerRadius="9" Background="#CC00CC">
+          <TextBlock Text="A" FontSize="16" FontWeight="Bold" FontStyle="Italic" Foreground="White"
+                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <Button Classes="railbtn" Click="OnHome" ToolTip.Tip="Главная">
+          <Path Width="18" Height="18" Stretch="Uniform" Fill="#EDEDED"
+                Data="M12 3 L21 11 H18 V20 H14 V14 H10 V20 H6 V11 H3 Z"/>
+        </Button>
+        <Button Classes="railbtn" Click="OnSettings" ToolTip.Tip="Настройки (скоро)">
+          <Path Width="18" Height="18" Stretch="Uniform" Fill="#EDEDED"
+                Data="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+        </Button>
+        <Button Classes="railbtn" Click="OnCreate" ToolTip.Tip="Создать работу">
+          <Path Width="18" Height="18" Stretch="Uniform" Fill="#EDEDED"
+                Data="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/>
+        </Button>
+      </StackPanel>
+    </Border>
+
+    <Panel x:Name="WorkModal" IsVisible="False">
+      <Border Background="#A6000000" PointerPressed="OnWorkCancel"/>
+      <Border Classes="modalCard" Width="460" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24">
+        <StackPanel Spacing="12">
+          <TextBlock x:Name="ModalTitle" Text="Новая работа" FontSize="20" FontWeight="Bold"/>
+          <Border Height="150" CornerRadius="8" Background="#2B2B2B" ClipToBounds="True">
+            <Panel>
+              <Image x:Name="NewImage" Stretch="UniformToFill"/>
+              <TextBlock x:Name="NewImageHint" Text="Изображение не выбрано" Foreground="#7A7A7A"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Panel>
+          </Border>
+          <Button Classes="ghost" Content="Выбрать изображение…" Click="OnPickImage" HorizontalAlignment="Left"/>
+          <TextBox x:Name="NewTitle" Classes="field" Watermark="Название"/>
+          <TextBox x:Name="NewCaption" Classes="area" Watermark="Приписка / описание" AcceptsReturn="True" TextWrapping="Wrap"/>
+          <TextBox x:Name="NewPrice" Classes="field" Watermark="Цена, ₽ (0 — бесплатно)"/>
+          <TextBlock x:Name="WorkErr" Classes="err" IsVisible="False"/>
+          <Grid ColumnDefinitions="*,Auto">
+            <Button x:Name="SubmitWorkBtn" Classes="primary" Content="Создать" Click="OnWorkSubmit"/>
+            <Button Grid.Column="1" Classes="ghost" Content="Отмена" Click="OnWorkCancel" Margin="10,0,0,0"/>
+          </Grid>
+        </StackPanel>
+      </Border>
+    </Panel>
+
+    <Panel x:Name="AvatarModal" IsVisible="False">
+      <Border Background="#A6000000" PointerPressed="OnAvatarClose"/>
+      <Border Classes="modalCard" Width="380" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Аватар" FontSize="20" FontWeight="Bold"/>
+          <Panel x:Name="AvatarPreview" Width="96" Height="96" HorizontalAlignment="Center"/>
+          <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+            <Button Classes="preset" Tag="#CC00CC" Click="OnPreset"><Ellipse Width="34" Height="34" Fill="#CC00CC"/></Button>
+            <Button Classes="preset" Tag="#FFD400" Click="OnPreset"><Ellipse Width="34" Height="34" Fill="#FFD400"/></Button>
+            <Button Classes="preset" Tag="#00C2FF" Click="OnPreset"><Ellipse Width="34" Height="34" Fill="#00C2FF"/></Button>
+            <Button Classes="preset" Tag="#B6FF00" Click="OnPreset"><Ellipse Width="34" Height="34" Fill="#B6FF00"/></Button>
+            <Button Classes="preset" Tag="#FF3D00" Click="OnPreset"><Ellipse Width="34" Height="34" Fill="#FF3D00"/></Button>
+            <Button Classes="preset" Tag="#7C4DFF" Click="OnPreset"><Ellipse Width="34" Height="34" Fill="#7C4DFF"/></Button>
+          </StackPanel>
+          <Button Classes="ghost" Content="Выбрать файл…" Click="OnPickAvatar" HorizontalAlignment="Stretch"/>
+          <Grid ColumnDefinitions="*,Auto">
+            <Button Classes="secondary" Content="Сбросить" Click="OnAvatarReset"/>
+            <Button Grid.Column="1" Classes="ghost" Content="Закрыть" Click="OnAvatarClose" Margin="10,0,0,0"/>
+          </Grid>
+        </StackPanel>
+      </Border>
+    </Panel>
+
+    <Border x:Name="Toast" Classes="toast" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+            Margin="0,0,0,26" Background="#191919" BorderBrush="#E100FF" BorderThickness="1"
+            CornerRadius="12" Padding="18,10">
+      <TextBlock x:Name="ToastTxt" Foreground="#F5F5F5"/>
+    </Border>
+
+  </Panel>
+</UserControl>

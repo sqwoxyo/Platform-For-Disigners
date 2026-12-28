@@ -1,0 +1,10 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Atelier.View.MainWindow"
+        Title="Atelier — биржа и поддержка дизайнеров"
+        Width="1120" Height="720" MinWidth="860" MinHeight="560"
+        Background="#060606"
+        Foreground="#F5F5F5"
+        FontFamily="{DynamicResource K2D}">
+  <ContentControl x:Name="Host"/>
+</Window>
